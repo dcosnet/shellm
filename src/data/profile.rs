@@ -401,33 +401,27 @@ pub fn parse_legacy_profile(src: &str) -> Profile {
         if line.is_empty() || line.starts_with('#') {
             continue;
         }
+        // array set lfs {K V K V ...}
+        if let Some(rest) = line.strip_prefix("array set ") {
+            let Some((arr, body)) = split_once_ws(rest.trim_start()) else { continue };
+            let body = body.trim();
+            let body = body.strip_prefix('{').unwrap_or(body);
+            let body = body.strip_suffix('}').unwrap_or(body);
+            let entries = parse_array_body(body);
+            match arr {
+                "lfs" => lfs.extend(entries),
+                "rfs" => rfs.extend(entries),
+                _ => {}
+            }
+            continue;
+        }
+
         let Some(rest) = line.strip_prefix("set ") else { continue };
         let rest = rest.trim_start();
         let (key, val) = match split_once_ws(rest) {
             Some(x) => x,
             None => continue,
         };
-
-        if key == "array" {
-            // array set lfs {K V K V ...}
-            let after_set = val.trim();
-            if let Some(rest) = after_set.strip_prefix("set ") {
-                let rest = rest.trim_start();
-                let (arr, body) = match split_once_ws(rest) {
-                    Some(x) => x,
-                    None => continue,
-                };
-                let body = body.trim();
-                let body = body.trim_start_matches('{').trim_end_matches('}');
-                let entries = parse_array_body(body);
-                match arr {
-                    "lfs" => lfs.extend(entries),
-                    "rfs" => rfs.extend(entries),
-                    _ => {}
-                }
-            }
-            continue;
-        }
 
         // `set key value` — value may be a quoted string or a bare token.
         let v = unquote(val.trim());

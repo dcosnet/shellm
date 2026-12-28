@@ -1,6 +1,6 @@
 # shellm Quickstart — From Tarball to a Live SSH Session in Under Five Minutes
 
-*A getting-started guide for shellm 1.1.0, the Rust/iced port of secpanel. Covers install, first run, profile creation, the first SSH connect, keypair generation, and the new dual-pane SCP browser. Written for Linux desktops running X11 or Wayland, with notes for macOS users. Updated for the 1.1.0 release in 2026.*
+*A getting-started guide for shellm 1.1.1, the Rust/iced port of secpanel. Covers install, first run, profile creation, the first SSH connect, keypair generation, and the new dual-pane SCP browser. Written for Linux desktops running X11 or Wayland, with notes for macOS users. Updated for the 1.1.0 release in 2026.*
 
 The fastest path through shellm is straightforward: install the build dependencies, compile the binary, run it once to let it scaffold `~/.shellm/`, create a profile pointing at an SSH host you already have credentials for, click Connect, and verify that the SSH session opens in your terminal. From there the rest of the application — the SCP browser, keypair generation, port forwards, key distribution, GPG data protection — is discoverable in the same four-tab-plus-one layout that secpanel users have known for two decades. This document walks that path step by step, with the actual commands and the actual file paths the binary writes, so you can verify each stage before moving on to the next.
 
@@ -80,9 +80,7 @@ The first build downloads and compiles all dependencies — iced, tokio, serde, 
 You can install the binary system-wide if you prefer, but it's not required:
 
 ```bash
-sudo cp ./target/release/shellm /usr/local/bin/
-# Or, if you use cargo's install path:
-cargo install --path .
+sudo install -Dm755 target/release/shellm /usr/bin/shellm
 ```
 
 ---

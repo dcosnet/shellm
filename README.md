@@ -1,6 +1,6 @@
 # shellm — A Rust/iced Port of secpanel, with a Modern SCP Browser Grafted On
 
-*Project README for shellm 1.1.0 — a faithful Rust + iced 0.13 modernization of Steffen Leich-Nienhaus's classic Tcl/Tk secpanel SSH connection manager, with a Midnight-Commander-style dual-pane SCP browser, modern terminal auto-detection, and a flat-design refresh. Written by Jeremy Anderson, released under GPL-2.0-or-later, first shipped under this layout in 2026.*
+*Project README for shellm 1.1.1 — a faithful Rust + iced 0.13 modernization of Steffen Leich-Nienhaus's classic Tcl/Tk secpanel SSH connection manager, with a Midnight-Commander-style dual-pane SCP browser, modern terminal auto-detection, and a flat-design refresh. Written by Jeremy Anderson, released under GPL-2.0-or-later, first shipped under this layout in 2026.*
 
 There is a particular category of Unix desktop tool that was effectively frozen in amber around 2005: the SSH connection manager. The terminals evolved, the toolkits evolved, the underlying OpenSSH client gained ciphers, key-exchange algorithms, and config-file directives that the original Tcl scripts never heard of — but the connection managers themselves stayed on Tk 8.4, with grey groove borders and beveled buttons, reading their state from flat text files in `~/.secpanel/`. secpanel 0.6.1, by Steffen Leich-Nienhaus, was one of the better specimens: a clean Tcl/Tk application that wrapped `ssh`, `scp`, `ssh-agent`, `ssh-add`, `ssh-keygen`, and `sftp` into a four-tab GUI, with profile persistence, port-forward management, keypair generation, hostkey editing, and a key-distribution wizard. The design was sound. The implementation was sound. The look, by 2026 standards, was a museum piece.
 
@@ -160,6 +160,6 @@ The Elm-architecture split — `state`, `message`, `update`, `view` — is prese
 
 ## Credits
 
-Original secpanel © Steffen Leich-Nienhaus, <https://themediahost.de/secpanel/> (mirrored at <https://sourceforge.net/projects/secpanel/>), GPL-2.0-or-later. This Rust/iced port, shellm, is © 2026 Jeremy Anderson, <https://dcos.net>, GPL-2.0-or-later. All credit for the original design and functionality belongs to Steffen Leich-Nienhaus; shellm is a faithful modernization of his work and would not exist without it.
+Original secpanel © Steffen Leich-Nienhaus, <https://themediahost.de/secpanel/>, GPL-2.0-or-later. This Rust/iced port, shellm, is © 2026 Jeremy Anderson, <https://dcos.net>, GPL-2.0-or-later. All credit for the original design and functionality belongs to Steffen Leich-Nienhaus; shellm is a faithful modernization of his work and would not exist without it.
 
-*shellm 1.1.0 — released 2026 — Jeremy Anderson, dcos.net — GPL-2.0-or-later. Original secpanel © Steffen Leich-Nienhaus, GPL-2.0-or-later. See `LICENSE` for the full GPLv2 text and the copyright disclaimer that applies to both works.*
+*shellm 1.1.1 — released 2026 — Jeremy Anderson, dcos.net — GPL-2.0-or-later. Original secpanel © Steffen Leich-Nienhaus, GPL-2.0-or-later. See `LICENSE` for the full GPLv2 text and the copyright disclaimer that applies to both works.*

@@ -74,7 +74,7 @@ This is not a security model that works for every tool. If shellm were a multi-u
 
 ## Putting It All Together
 
-The canonical shellm workflow ties all these pieces together:
+The full shellm workflow ties all these pieces together:
 
 1. **First run** creates `~/.shellm/` with mode 0700, writes the default config, and opens the main window.
 2. **Profile creation** writes a TOML file to `~/.shellm/profiles/<name>.profile`, with all the SSH-relevant fields the user filled in.
